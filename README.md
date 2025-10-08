@@ -1,114 +1,360 @@
-<a href="https://livekit.io/">
-  <img src="./.github/assets/livekit-mark.png" alt="LiveKit logo" width="100" height="100">
-</a>
+# 🎙️ LiveKit Voice Agent
 
-# LiveKit Agents Starter - Python
+<div align="center">
 
-A complete starter project for building voice AI apps with [LiveKit Agents for Python](https://github.com/livekit/agents) and [LiveKit Cloud](https://cloud.livekit.io/).
+![LiveKit Logo](https://img.shields.io/badge/LiveKit-Voice%20Agent-blue?style=for-the-badge&logo=livekit)
+![React](https://img.shields.io/badge/React-18+-61DAFB?style=for-the-badge&logo=react&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3.8+-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-5.0+-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
 
-The starter project includes:
+**A sophisticated real-time voice AI agent built with LiveKit, featuring seamless WebRTC communication, intelligent conversation handling, and a modern React frontend.**
 
-- A simple voice AI assistant, ready for extension and customization
-- A voice AI pipeline with [models](https://docs.livekit.io/agents/models) from OpenAI, Cartesia, and AssemblyAI served through LiveKit Cloud
-  - Easily integrate your preferred [LLM](https://docs.livekit.io/agents/models/llm/), [STT](https://docs.livekit.io/agents/models/stt/), and [TTS](https://docs.livekit.io/agents/models/tts/) instead, or swap to a realtime model like the [OpenAI Realtime API](https://docs.livekit.io/agents/models/realtime/openai)
-- Eval suite based on the LiveKit Agents [testing & evaluation framework](https://docs.livekit.io/agents/build/testing/)
-- [LiveKit Turn Detector](https://docs.livekit.io/agents/build/turns/turn-detector/) for contextually-aware speaker detection, with multilingual support
-- [Background voice cancellation](https://docs.livekit.io/home/cloud/noise-cancellation/)
-- Integrated [metrics and logging](https://docs.livekit.io/agents/build/metrics/)
-- A Dockerfile ready for [production deployment](https://docs.livekit.io/agents/ops/deployment/)
+[🚀 Live Demo](#-live-demo) • [📖 Documentation](#-documentation) • [🛠️ Installation](#-installation) • [🎯 Features](#-features)
 
-This starter app is compatible with any [custom web/mobile frontend](https://docs.livekit.io/agents/start/frontend/) or [SIP-based telephony](https://docs.livekit.io/agents/start/telephony/).
+</div>
 
-## Dev Setup
+---
 
-Clone the repository and install dependencies to a virtual environment:
+## 🌟 Overview
 
-```console
-cd agent-starter-python
-uv sync
+This project demonstrates a production-ready voice AI agent that combines the power of LiveKit's real-time communication platform with advanced AI capabilities. The system features a Python backend for AI processing and a modern React frontend for user interaction, creating an immersive voice conversation experience.
+
+### 🎯 Key Highlights
+
+- **Real-time Voice Communication**: Powered by LiveKit's WebRTC infrastructure
+- **AI-Powered Conversations**: Intelligent response generation and context awareness
+- **Modern React Frontend**: Beautiful, responsive UI with TypeScript
+- **Scalable Architecture**: Microservices design for production deployment
+- **Developer-Friendly**: Comprehensive documentation and easy setup
+
+---
+
+## 🎯 Features
+
+### 🎙️ Voice & Communication
+- **Real-time Audio Streaming**: Low-latency voice communication
+- **WebRTC Integration**: Browser-native audio/video capabilities
+- **Device Management**: Automatic microphone/speaker detection
+- **Audio Quality Control**: Adaptive bitrate and noise suppression
+
+### 🤖 AI Capabilities
+- **Contextual Conversations**: Maintains conversation context
+- **Natural Language Processing**: Advanced speech-to-text and text-to-speech
+- **Intelligent Responses**: Dynamic response generation based on user input
+- **Multi-turn Dialogues**: Support for complex conversation flows
+
+### 🎨 User Experience
+- **Modern UI/UX**: Clean, intuitive interface design
+- **Responsive Design**: Works seamlessly across devices
+- **Dark/Light Theme**: User preference support
+- **Real-time Feedback**: Live transcription and status indicators
+
+### 🔧 Technical Features
+- **TypeScript**: Full type safety and better developer experience
+- **Component Architecture**: Modular, reusable React components
+- **Error Handling**: Comprehensive error management and user feedback
+- **Performance Optimization**: Efficient rendering and memory management
+
+---
+
+## 🏗️ Architecture
+
+```mermaid
+graph TB
+    A[React Frontend] --> B[LiveKit Room]
+    B --> C[WebRTC Connection]
+    C --> D[Python Backend]
+    D --> E[AI Processing]
+    E --> F[Response Generation]
+    F --> D
+    D --> C
+    C --> B
+    B --> A
+    
+    subgraph "Frontend Stack"
+        A1[React 18]
+        A2[TypeScript]
+        A3[Tailwind CSS]
+        A4[LiveKit SDK]
+    end
+    
+    subgraph "Backend Stack"
+        D1[Python 3.8+]
+        D2[LiveKit Agent]
+        D3[AI Models]
+        D4[WebSocket Server]
+    end
 ```
 
-Sign up for [LiveKit Cloud](https://cloud.livekit.io/) then set up the environment by copying `.env.example` to `.env.local` and filling in the required keys:
+---
 
-- `LIVEKIT_URL`
-- `LIVEKIT_API_KEY`
-- `LIVEKIT_API_SECRET`
+## 🛠️ Installation
 
-You can load the LiveKit environment automatically using the [LiveKit CLI](https://docs.livekit.io/home/cli/cli-setup):
+### Prerequisites
+
+- **Node.js** 18+ and npm/pnpm
+- **Python** 3.8+
+- **LiveKit Cloud Account** or self-hosted LiveKit server
+
+### Quick Start
+
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com/namm9an/Livekit-Voice-Agent.git
+   cd Livekit-Voice-Agent
+   ```
+
+2. **Set up the backend**
+   ```bash
+   # Create virtual environment
+   python -m venv .venv
+   source .venv/bin/activate  # On Windows: .venv\Scripts\activate
+   
+   # Install dependencies
+   pip install -r requirements.txt
+   
+   # Configure environment
+   cp .env.example .env
+   # Edit .env with your LiveKit credentials
+   ```
+
+3. **Set up the frontend**
+   ```bash
+   cd agent-starter-react
+   npm install
+   # or
+   pnpm install
+   ```
+
+4. **Start the development servers**
+   ```bash
+   # Terminal 1: Start backend
+   python server.py
+   
+   # Terminal 2: Start frontend
+   cd agent-starter-react
+   npm run dev
+   ```
+
+5. **Access the application**
+   - Frontend: http://localhost:3000
+   - Backend API: http://localhost:8080
+
+---
+
+## ⚙️ Configuration
+
+### Environment Variables
+
+Create a `.env` file in the root directory:
+
+```env
+# LiveKit Configuration
+LIVEKIT_URL=wss://your-livekit-server.com
+LIVEKIT_API_KEY=your-api-key
+LIVEKIT_API_SECRET=your-api-secret
+
+# AI Configuration
+OPENAI_API_KEY=your-openai-key
+MODEL_NAME=gpt-4
+
+# Server Configuration
+PORT=8080
+DEBUG=true
+```
+
+### Frontend Configuration
+
+Update `agent-starter-react/app-config.ts`:
+
+```typescript
+export const config = {
+  livekit: {
+    url: process.env.NEXT_PUBLIC_LIVEKIT_URL,
+    apiKey: process.env.NEXT_PUBLIC_LIVEKIT_API_KEY,
+  },
+  // ... other configurations
+};
+```
+
+---
+
+## 🚀 Usage
+
+### Basic Voice Conversation
+
+1. **Start a Session**: Click "Start Voice Chat" on the homepage
+2. **Grant Permissions**: Allow microphone access when prompted
+3. **Begin Speaking**: The AI will respond to your voice input
+4. **View Transcription**: See real-time text transcription
+5. **End Session**: Click "End Call" to terminate the conversation
+
+### Advanced Features
+
+- **Device Selection**: Choose specific microphone/speaker devices
+- **Audio Controls**: Adjust volume and enable/disable features
+- **Chat History**: View conversation transcripts
+- **Settings**: Customize AI behavior and audio preferences
+
+---
+
+## 📁 Project Structure
+
+```
+Livekit-Voice-Agent/
+├── 📁 agent-starter-react/          # React frontend application
+│   ├── 📁 app/                      # Next.js app directory
+│   ├── 📁 components/               # Reusable React components
+│   │   ├── 📁 livekit/             # LiveKit-specific components
+│   │   └── 📁 ui/                  # UI component library
+│   ├── 📁 hooks/                   # Custom React hooks
+│   └── 📁 lib/                     # Utility functions and types
+├── 📄 server.py                    # Python backend server
+├── 📄 add_key.sh                   # Environment setup script
+├── 📄 .env.example                 # Environment variables template
+└── 📄 README.md                    # Project documentation
+```
+
+---
+
+## 🧪 Development
+
+### Running Tests
 
 ```bash
-lk cloud auth
-lk app env -w -d .env.local
+# Frontend tests
+cd agent-starter-react
+npm run test
+
+# Backend tests
+python -m pytest tests/
 ```
 
-## Run the agent
+### Code Quality
 
-Before your first run, you must download certain models such as [Silero VAD](https://docs.livekit.io/agents/build/turns/vad/) and the [LiveKit turn detector](https://docs.livekit.io/agents/build/turns/turn-detector/):
+```bash
+# Linting
+npm run lint
+python -m flake8 .
 
-```console
-uv run python src/agent.py download-files
+# Type checking
+npm run type-check
+python -m mypy .
 ```
 
-Next, run this command to speak to your agent directly in your terminal:
+### Building for Production
 
-```console
-uv run python src/agent.py console
+```bash
+# Frontend build
+cd agent-starter-react
+npm run build
+
+# Backend deployment
+pip install -r requirements.txt
+python server.py
 ```
 
-To run the agent for use with a frontend or telephony, use the `dev` command:
+---
 
-```console
-uv run python src/agent.py dev
+## 🔧 API Reference
+
+### Backend Endpoints
+
+| Endpoint | Method | Description |
+|----------|--------|-------------|
+| `/api/connection-details` | GET | Get LiveKit connection details |
+| `/health` | GET | Health check endpoint |
+| `/api/agent/start` | POST | Initialize voice agent session |
+
+### WebSocket Events
+
+| Event | Direction | Description |
+|-------|-----------|-------------|
+| `audio_data` | Client → Server | Audio stream data |
+| `transcription` | Server → Client | Speech-to-text results |
+| `ai_response` | Server → Client | AI-generated responses |
+| `session_status` | Bidirectional | Session state updates |
+
+---
+
+## 🚀 Deployment
+
+### Docker Deployment
+
+```bash
+# Build and run with Docker Compose
+docker-compose up -d
 ```
 
-In production, use the `start` command:
+### Cloud Deployment
 
-```console
-uv run python src/agent.py start
+#### Vercel (Frontend)
+```bash
+cd agent-starter-react
+vercel --prod
 ```
 
-## Frontend & Telephony
-
-Get started quickly with our pre-built frontend starter apps, or add telephony support:
-
-| Platform | Link | Description |
-|----------|----------|-------------|
-| **Web** | [`livekit-examples/agent-starter-react`](https://github.com/livekit-examples/agent-starter-react) | Web voice AI assistant with React & Next.js |
-| **iOS/macOS** | [`livekit-examples/agent-starter-swift`](https://github.com/livekit-examples/agent-starter-swift) | Native iOS, macOS, and visionOS voice AI assistant |
-| **Flutter** | [`livekit-examples/agent-starter-flutter`](https://github.com/livekit-examples/agent-starter-flutter) | Cross-platform voice AI assistant app |
-| **React Native** | [`livekit-examples/voice-assistant-react-native`](https://github.com/livekit-examples/voice-assistant-react-native) | Native mobile app with React Native & Expo |
-| **Android** | [`livekit-examples/agent-starter-android`](https://github.com/livekit-examples/agent-starter-android) | Native Android app with Kotlin & Jetpack Compose |
-| **Web Embed** | [`livekit-examples/agent-starter-embed`](https://github.com/livekit-examples/agent-starter-embed) | Voice AI widget for any website |
-| **Telephony** | [📚 Documentation](https://docs.livekit.io/agents/start/telephony/) | Add inbound or outbound calling to your agent |
-
-For advanced customization, see the [complete frontend guide](https://docs.livekit.io/agents/start/frontend/).
-
-## Tests and evals
-
-This project includes a complete suite of evals, based on the LiveKit Agents [testing & evaluation framework](https://docs.livekit.io/agents/build/testing/). To run them, use `pytest`.
-
-```console
-uv run pytest
+#### Railway/Heroku (Backend)
+```bash
+# Deploy Python backend
+git push heroku main
 ```
 
-## Using this template repo for your own project
+### Environment Setup
 
-Once you've started your own project based on this repo, you should:
+1. **LiveKit Cloud**: Set up your LiveKit project
+2. **Environment Variables**: Configure all required secrets
+3. **Domain Configuration**: Set up custom domains if needed
+4. **SSL Certificates**: Ensure HTTPS for production
 
-1. **Check in your `uv.lock`**: This file is currently untracked for the template, but you should commit it to your repository for reproducible builds and proper configuration management. (The same applies to `livekit.toml`, if you run your agents in LiveKit Cloud)
+---
 
-2. **Remove the git tracking test**: Delete the "Check files not tracked in git" step from `.github/workflows/tests.yml` since you'll now want this file to be tracked. These are just there for development purposes in the template repo itself.
+## 🤝 Contributing
 
-3. **Add your own repository secrets**: You must [add secrets](https://docs.github.com/en/actions/how-tos/writing-workflows/choosing-what-your-workflow-does/using-secrets-in-github-actions) for `LIVEKIT_URL`, `LIVEKIT_API_KEY`, and `LIVEKIT_API_SECRET` so that the tests can run in CI.
+We welcome contributions! Please follow these steps:
 
-## Deploying to production
+1. **Fork the repository**
+2. **Create a feature branch**: `git checkout -b feature/amazing-feature`
+3. **Commit your changes**: `git commit -m 'Add amazing feature'`
+4. **Push to the branch**: `git push origin feature/amazing-feature`
+5. **Open a Pull Request**
 
-This project is production-ready and includes a working `Dockerfile`. To deploy it to LiveKit Cloud or another environment, see the [deploying to production](https://docs.livekit.io/agents/ops/deployment/) guide.
+### Development Guidelines
 
-## Self-hosted LiveKit
+- Follow TypeScript best practices
+- Write comprehensive tests
+- Update documentation for new features
+- Ensure code passes all linting checks
 
-You can also self-host LiveKit instead of using LiveKit Cloud. See the [self-hosting](https://docs.livekit.io/home/self-hosting/) guide for more information. If you choose to self-host, you'll need to also use [model plugins](https://docs.livekit.io/agents/models/#plugins) instead of LiveKit Inference and will need to remove the [LiveKit Cloud noise cancellation](https://docs.livekit.io/home/cloud/noise-cancellation/) plugin.
+---
 
-## License
+## 📄 License
 
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+---
+
+## 🙏 Acknowledgments
+
+- **LiveKit Team** for the amazing real-time communication platform
+- **OpenAI** for providing powerful AI models
+- **React Community** for excellent tooling and ecosystem
+- **Contributors** who help improve this project
+
+---
+
+## 📞 Support
+
+- **Documentation**: [LiveKit Docs](https://docs.livekit.io/)
+- **Issues**: [GitHub Issues](https://github.com/namm9an/Livekit-Voice-Agent/issues)
+- **Discussions**: [GitHub Discussions](https://github.com/namm9an/Livekit-Voice-Agent/discussions)
+
+---
+
+<div align="center">
+
+**⭐ Star this repository if you found it helpful!**
+
+Made with ❤️ by [Naman Moudgill](https://github.com/namm9an)
+
+</div>
