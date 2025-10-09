@@ -206,6 +206,32 @@ security-scan: ## Run security scans
 	cd agent-starter-react && npm audit
 	@echo "Security scan complete!"
 
+# SSL
+ssl-setup: ## Set up SSL certificates for development
+	@echo "Setting up SSL certificates..."
+	./scripts/setup-ssl.sh --domain localhost --type self-signed --env development
+	@echo "SSL setup complete!"
+
+ssl-setup-prod: ## Set up SSL certificates for production
+	@echo "Setting up SSL certificates for production..."
+	@read -p "Enter your domain name: " domain; \
+	./scripts/setup-ssl.sh --domain $$domain --type letsencrypt --env production
+	@echo "SSL setup complete!"
+
+ssl-generate: ## Generate SSL certificates manually
+	@echo "Generating SSL certificates..."
+	@read -p "Enter domain name: " domain; \
+	./scripts/generate-ssl.sh --domain $$domain --type self-signed
+	@echo "SSL certificates generated!"
+
+ssl-test: ## Test SSL configuration
+	@echo "Testing SSL configuration..."
+	@if [ -f ssl/server.crt ]; then \
+		openssl x509 -in ssl/server.crt -text -noout | grep -E "(Subject:|Issuer:|Not Before|Not After)"; \
+	else \
+		echo "No SSL certificate found. Run 'make ssl-setup' first."; \
+	fi
+
 # Documentation
 docs: ## Generate documentation
 	@echo "Generating documentation..."

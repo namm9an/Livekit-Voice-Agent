@@ -4,8 +4,8 @@ FROM node:18-alpine
 # Set working directory
 WORKDIR /app
 
-# Install pnpm
-RUN npm install -g pnpm
+# Install pnpm and curl
+RUN npm install -g pnpm && apk add --no-cache curl
 
 # Copy package files
 COPY agent-starter-react/package*.json ./
@@ -14,8 +14,16 @@ COPY agent-starter-react/pnpm-lock.yaml ./
 # Install dependencies
 RUN pnpm install
 
-# Copy source code
-COPY agent-starter-react/ ./
+# Copy source code (excluding node_modules)
+COPY agent-starter-react/app ./app
+COPY agent-starter-react/components ./components
+COPY agent-starter-react/hooks ./hooks
+COPY agent-starter-react/lib ./lib
+COPY agent-starter-react/public ./public
+COPY agent-starter-react/*.ts ./
+COPY agent-starter-react/*.js ./
+COPY agent-starter-react/*.json ./
+COPY agent-starter-react/*.mjs ./
 
 # Expose port
 EXPOSE 3000

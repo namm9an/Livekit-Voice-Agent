@@ -46,3 +46,11 @@ test/
 tests/
 eval/
 evals/
+
+# Frontend specific
+agent-starter-react/node_modules/
+agent-starter-react/.next/
+agent-starter-react/.env
+agent-starter-react/.env.*
+agent-starter-react/dist/
+agent-starter-react/build/
