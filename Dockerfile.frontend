@@ -1,0 +1,28 @@
+# Frontend Dockerfile for Next.js application
+FROM node:18-alpine
+
+# Set working directory
+WORKDIR /app
+
+# Install pnpm
+RUN npm install -g pnpm
+
+# Copy package files
+COPY agent-starter-react/package*.json ./
+COPY agent-starter-react/pnpm-lock.yaml ./
+
+# Install dependencies
+RUN pnpm install
+
+# Copy source code
+COPY agent-starter-react/ ./
+
+# Expose port
+EXPOSE 3000
+
+# Health check
+HEALTHCHECK --interval=30s --timeout=10s --start-period=5s --retries=3 \
+    CMD curl -f http://localhost:3000 || exit 1
+
+# Start Next.js development server
+CMD ["pnpm", "run", "dev"]
