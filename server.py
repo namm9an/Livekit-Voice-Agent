@@ -119,11 +119,14 @@ class ParlorTTS(TTS):
                 
                 headers = {
                     "accept": "application/json",
-                    "Content-Type": "application/json"
+                    "Content-Type": "application/json",
+                    
                 }
                 body = {
                     "text": text,
-                    "description": self._tts.description
+                    "description": self._tts.description,
+                     "language": "en",
+                    "speaker": "Alison Dietlinde"
                 }
 
                 logger.info("ParlorChunkedStream calling Parlor API at %s", self._tts.parlor_url)
